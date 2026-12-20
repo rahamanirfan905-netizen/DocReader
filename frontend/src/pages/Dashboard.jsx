@@ -5,6 +5,12 @@ import Alert from '../components/Alert'
 import { apiFetch, formatDate } from '../lib/api'
 import { getUser } from '../lib/session'
 
+const QUICK_ACTIONS = [
+  { to: '/documents', title: 'Upload a PDF', text: 'Add a document to your library', icon: '▤' },
+  { to: '/chat', title: 'Start a chat', text: 'Ask a question about any document', icon: '✦' },
+  { to: '/history', title: 'Review history', text: 'Pick up where you left off', icon: '◷' }
+]
+
 function Dashboard() {
   const user = getUser()
   const [stats, setStats] = useState(null)
@@ -33,10 +39,22 @@ function Dashboard() {
 
       <Alert type="error">{error}</Alert>
 
+      <section className="quick-actions" aria-label="Quick actions">
+        {QUICK_ACTIONS.map((action) => (
+          <Link key={action.to} to={action.to} className="quick-card">
+            <span className="quick-icon" aria-hidden="true">{action.icon}</span>
+            <div>
+              <strong>{action.title}</strong>
+              <small>{action.text}</small>
+            </div>
+          </Link>
+        ))}
+      </section>
+
       <section className="stats">
-        <StatCard label="Documents" value={stats?.totalDocuments} hint="PDFs you've uploaded" />
-        <StatCard label="Conversations" value={stats?.totalConversations} hint="Chat sessions" />
-        <StatCard label="Questions asked" value={stats?.totalQuestions} hint="Answered by the AI" />
+        <StatCard icon="▤" label="Documents" value={stats?.totalDocuments} hint="PDFs you've uploaded" />
+        <StatCard icon="◷" label="Conversations" value={stats?.totalConversations} hint="Chat sessions" />
+        <StatCard icon="✦" label="Questions asked" value={stats?.totalQuestions} hint="Answered by the AI" />
       </section>
 
       <div className="two-column">
@@ -88,10 +106,13 @@ function Dashboard() {
   )
 }
 
-function StatCard({ label, value, hint }) {
+function StatCard({ icon, label, value, hint }) {
   return (
     <div className="stat-card">
-      <span>{label}</span>
+      <div className="stat-top">
+        <span>{label}</span>
+        <span className="quick-icon small" aria-hidden="true">{icon}</span>
+      </div>
       <h2>{value ?? '–'}</h2>
       <small>{hint}</small>
     </div>

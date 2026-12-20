@@ -27,13 +27,13 @@ function Layout() {
       {/* Mobile top bar: opens the slide-out menu */}
       <header className="topbar">
         <button className="icon-button" onClick={() => setMenuOpen(true)} aria-label="Open menu">☰</button>
-        <div className="logo">DocChat<span>RAG</span></div>
+        <div className="logo">Doc<span className="logo-chat">Chat</span><span className="logo-rag">RAG</span></div>
       </header>
 
       {menuOpen && <div className="scrim" onClick={closeMenu} aria-hidden="true" />}
 
       <aside className={`sidebar${menuOpen ? ' open' : ''}`}>
-        <div className="logo">DocChat<span>RAG</span></div>
+        <div className="logo">Doc<span className="logo-chat">Chat</span><span className="logo-rag">RAG</span></div>
 
         <nav className="menu">
           <p className="menu-title">Workspace</p>

@@ -150,24 +150,30 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
   padding: 0 10px;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
-.logo::before {
-  content: "";
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #8570ff, #4f8cff);
-  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.12);
+.logo-chat {
+  background: linear-gradient(135deg, #b4a7ff, #6fa8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.logo span {
-  color: var(--accent);
+.logo-rag {
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background: rgba(124, 108, 246, 0.18);
+  border: 1px solid rgba(124, 108, 246, 0.4);
+  color: #b4a7ff;
 }
 
 .menu {
@@ -1039,5 +1045,91 @@ body {
   .search-input {
     max-width: none;
     width: 100%;
+  }
+}
+
+/* ---------- Dashboard background and UI polish ---------- */
+.app {
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/login-hero-bg.png') center / cover no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(17, 23, 41, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.quick-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.quick-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.quick-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quick-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: #b4a7ff;
+  font-size: 18px;
+}
+
+.quick-icon.small {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-card {
+    transition: none;
   }
 }
