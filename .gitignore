@@ -5,3 +5,4 @@ venv/
 .DS_Store
 *.pdf
 chroma_db/
+.env.bak*

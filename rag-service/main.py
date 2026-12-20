@@ -11,7 +11,7 @@ from google import genai
 
 load_dotenv()
 
-MODEL = "gemini-3.5-flash-lite"
+MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
 NOT_FOUND = "I could not find this in the document."
 
 # Loaded ONCE when the server starts
@@ -19,6 +19,9 @@ llm = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 embedder = SentenceTransformer("all-MiniLM-L6-v2")
 db = chromadb.PersistentClient(path="chroma_db")
 collection = db.get_or_create_collection("documents")
+
+# Largest upload the service accepts (the Express backend enforces 10 MB too)
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 app = FastAPI(title="DocChat RAG Service")
 
@@ -58,8 +61,12 @@ def ingest(file: UploadFile = File(...)):
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are allowed")
 
+    raw = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(raw) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="PDF must be smaller than 10 MB")
+
     try:
-        reader = PdfReader(BytesIO(file.file.read()))
+        reader = PdfReader(BytesIO(raw))
     except Exception:
         raise HTTPException(status_code=400, detail="Could not read this PDF")
 
@@ -85,6 +92,9 @@ def ingest(file: UploadFile = File(...)):
 
 @app.post("/ask")
 def ask(req: AskRequest):
+    if not req.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+
     q_emb = embedder.encode([req.question]).tolist()
     res = collection.query(
         query_embeddings=q_emb,

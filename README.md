@@ -1,19 +1,119 @@
-“A full-stack app that lets users upload PDFs and ask questions, with answers grounded in the documents and cited by page.”
+# DocChat RAG
 
-# chat-with-docs
-A full-stack app that lets users upload PDFs and ask questions, with answers grounded in the documents and cited by page.
+Upload a PDF, ask questions about it, and get answers grounded in the document, with the page numbers they came from.
 
-## Tech stack
-Python, FastAPI, ChromaDB, Sentence-Transformers, Gemini API
+## Features
 
-## Status
-- [x] PDF reading and chunking
-- [x] Embeddings and vector search
-- [x] Grounded answers with page citations
-- [ ] FastAPI service
-- [ ] Express backend
-- [ ] React frontend
-Tested questions:
-- "What is the OSI model?" → correct answer with pages
-- "Who won the cricket world cup?" → "I could not find this in the document."
+- Email/password sign-up and login with JWT sessions
+- PDF upload (up to 10 MB), with drag-and-drop
+- Text extraction, chunking with overlap, and embeddings with `all-MiniLM-L6-v2`
+- Semantic search over each document's chunks in ChromaDB
+- Answers from Google Gemini, restricted to the retrieved context, with page citations
+- Says "I could not find this in the document." when the answer isn't in the PDF
+- Multi-document chat, saved conversations, and a history view
+- Dashboard with usage stats, document library, and account settings
 
+## Architecture
+
+```
+React (Vite)  ──►  Express API (MongoDB)  ──►  FastAPI RAG service (ChromaDB + Gemini)
+   frontend/            backend/                         rag-service/
+```
+
+- **frontend/**: React 19, React Router, plain CSS.
+- **backend/**: Express 5, Mongoose, JWT auth, multer for uploads. Owns users, documents, and chat history. Every route is scoped to the logged-in user.
+- **rag-service/**: FastAPI. Ingests PDFs, stores vectors, and calls Gemini to answer. Stateless apart from the Chroma folder.
+
+## Running locally
+
+You need Node 20+, Python 3.11+, and a MongoDB database (local or Atlas).
+
+### 1. RAG service (port 8000)
+
+```bash
+cd rag-service
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env              # then add your GEMINI_API_KEY
+uvicorn main:app --port 8000
+```
+
+The first run downloads the embedding model (~90 MB).
+
+### 2. Backend (port 5001)
+
+```bash
+cd backend
+npm install
+cp .env.example .env              # set MONGO_URI and JWT_SECRET
+npm start
+```
+
+### 3. Frontend (port 5173)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env              # optional, defaults to localhost:5001
+npm run dev
+```
+
+Open http://localhost:5173, create an account, upload a PDF, and ask a question.
+
+## Environment variables
+
+| Service | Variable | Purpose |
+| --- | --- | --- |
+| rag-service | `GEMINI_API_KEY` | Google Gemini API key |
+| rag-service | `GEMINI_MODEL` | Optional model override |
+| backend | `MONGO_URI` | MongoDB connection string |
+| backend | `JWT_SECRET` | Signs login tokens (required) |
+| backend | `RAG_SERVICE_URL` | Where the FastAPI service runs |
+| backend | `CLIENT_URL` | Frontend origin allowed by CORS |
+| frontend | `VITE_API_URL` | Backend base URL, e.g. `https://api.example.com/api` |
+
+Never commit `.env` files. They are ignored by `.gitignore`.
+
+## API overview
+
+All routes except `/api/auth/*` require `Authorization: Bearer <token>`.
+
+| Method | Route | Description |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Create an account |
+| POST | `/api/auth/login` | Get a token |
+| GET | `/api/auth/me` | Current user |
+| POST | `/api/upload` | Upload and index a PDF |
+| GET | `/api/documents` | List your documents |
+| DELETE | `/api/documents/:id` | Delete a document and its chats |
+| POST | `/api/ask` | Ask a question about a document |
+| GET | `/api/stats` | Dashboard counters |
+| GET | `/api/conversations` | List conversations |
+| GET | `/api/conversations/:id` | Messages in a conversation |
+| DELETE | `/api/conversations/:id` | Delete a conversation |
+
+## Project structure
+
+```
+backend/
+  config/       database connection
+  middleware/   JWT auth, upload handling
+  models/       User, Document, Message
+  routes/       auth and rag routes
+  utils/        RAG service client, validation
+frontend/
+  src/
+    components/ layout, route guard, shared UI
+    lib/        API client, session, config
+    pages/      login, register, dashboard, documents, chat, history, settings
+rag-service/
+  main.py       FastAPI app (ingest, ask, delete)
+  requirements.txt
+```
+
+## Notes and limitations
+
+- Scanned PDFs with no selectable text can't be read (no OCR yet).
+- Only PDF files are supported.
+- Chroma data is stored on local disk, so it must persist between deploys.
