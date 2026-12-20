@@ -128,3 +128,212 @@
   font-size: 12px;
   text-align: center;
 }
+
+/* ---------- Split login layout ---------- */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: #0a0d1a;
+  color: #e8edf7;
+}
+
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 7vw;
+  background: #0a0d1a url('/login-hero-bg.svg') center / cover no-repeat;
+}
+
+
+.hero-eyebrow {
+  position: relative;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid rgba(124, 108, 246, 0.4);
+  border-radius: 999px;
+  background: rgba(124, 108, 246, 0.12);
+  color: #b4a7ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.login-hero h1 {
+  position: relative;
+  max-width: 620px;
+  margin: 22px 0 16px;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.login-hero h1 span {
+  background: linear-gradient(135deg, #b4a7ff, #6fa8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.login-hero > p {
+  position: relative;
+  max-width: 480px;
+  color: #8b97b0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.hero-visual {
+  position: relative;
+  height: 340px;
+  margin-top: 48px;
+  max-width: 620px;
+}
+
+.float-card {
+  position: absolute;
+  background: rgba(17, 23, 41, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 108, 246, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.float-card small {
+  display: block;
+  color: #8b97b0;
+  font-size: 12px;
+}
+
+.float-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.card-chat {
+  top: 0;
+  left: 0;
+  width: 320px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #8570ff, #6657e6);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.ai {
+  align-self: flex-start;
+  background: #161e35;
+  border: 1px solid #232c45;
+  color: #e8edf7;
+  border-bottom-left-radius: 4px;
+}
+
+.card-source {
+  top: 170px;
+  right: 10px;
+  width: 230px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation-delay: -2s;
+}
+
+.card-source .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+  flex-shrink: 0;
+}
+
+.card-stats {
+  bottom: 0;
+  left: 60px;
+  width: 200px;
+  padding: 16px;
+  animation-delay: -4s;
+}
+
+.card-stats strong {
+  font-size: 26px;
+  margin: 2px 0 10px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 36px;
+}
+
+.bars i {
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8570ff, #4f8cff);
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  border-left: 1px solid #1a2238;
+  background: #0a0d1a;
+}
+
+.login-panel .auth-card {
+  max-width: 400px;
+  background: rgba(17, 23, 41, 0.9);
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero {
+    padding: 40px 24px 16px;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .login-panel {
+    border-left: none;
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card {
+    animation: none;
+  }
+}
