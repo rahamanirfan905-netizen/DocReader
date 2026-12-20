@@ -30,6 +30,20 @@ Try the app here: https://operating-changelog-elsewhere-magnificent.trycloudflar
 
 This link runs on the author's computer, so it is only available while the author is presenting. It may be offline, and the address changes each time the tunnel is restarted.
 
+### How to share the live demo
+
+1. Start MongoDB, the RAG service, the backend, and the frontend (see [Running locally](#running-locally)).
+2. Install the tunnel tool once: `brew install cloudflared`
+3. Start the public link:
+
+   ```bash
+   cloudflared tunnel --protocol http2 --url http://localhost:5173
+   ```
+
+4. Copy the `https://...trycloudflare.com` address from the output and share it.
+
+If the link shows error 1033, the tunnel has stopped. Run the command again and share the new address.
+
 ## Running locally
 
 You need Node 20+, Python 3.11+, and a MongoDB database (local or Atlas).
