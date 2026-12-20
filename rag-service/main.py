@@ -17,7 +17,7 @@ NOT_FOUND = "I could not find this in the document."
 # Loaded ONCE when the server starts
 llm = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 embedder = SentenceTransformer("all-MiniLM-L6-v2")
-db = chromadb.PersistentClient(path="chroma_db")
+db = chromadb.PersistentClient(path=os.getenv("CHROMA_PATH", "chroma_db"))
 collection = db.get_or_create_collection("documents")
 
 # Largest upload the service accepts (the Express backend enforces 10 MB too)
