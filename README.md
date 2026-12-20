@@ -24,6 +24,12 @@ React (Vite)  ──►  Express API (MongoDB)  ──►  FastAPI RAG service (
 - **backend/**: Express 5, Mongoose, JWT auth, multer for uploads. Owns users, documents, and chat history. Every route is scoped to the logged-in user.
 - **rag-service/**: FastAPI. Ingests PDFs, stores vectors, and calls Gemini to answer. Stateless apart from the Chroma folder.
 
+## Live demo (temporary)
+
+Try the app here: https://operating-changelog-elsewhere-magnificent.trycloudflare.com
+
+This link runs on the author's computer, so it is only available while the author is presenting. It may be offline, and the address changes each time the tunnel is restarted.
+
 ## Running locally
 
 You need Node 20+, Python 3.11+, and a MongoDB database (local or Atlas).
