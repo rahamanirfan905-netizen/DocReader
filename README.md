@@ -26,7 +26,7 @@ React (Vite)  ──►  Express API (MongoDB)  ──►  FastAPI RAG service (
 
 ## Live demo (temporary)
 
-Try the app here: https://operating-changelog-elsewhere-magnificent.trycloudflare.com
+Try the app here: https://altered-flood-plastic-cycles.trycloudflare.com
 
 This link runs on the author's computer, so it is only available while the author is presenting. It may be offline, and the address changes each time the tunnel is restarted.
 
