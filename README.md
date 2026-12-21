@@ -37,7 +37,7 @@ This link runs on the author's computer, so it is only available while the autho
 3. Start the public link:
 
    ```bash
-   cloudflared tunnel --protocol http2 --url http://localhost:5173
+   cloudflared tunnel --protocol http2 --url http://localhost:5180
    ```
 
 4. Copy the `https://...trycloudflare.com` address from the output and share it.
@@ -70,7 +70,7 @@ cp .env.example .env              # set MONGO_URI and JWT_SECRET
 npm start
 ```
 
-### 3. Frontend (port 5173)
+### 3. Frontend (port 5180)
 
 ```bash
 cd frontend
@@ -79,7 +79,7 @@ cp .env.example .env              # optional, defaults to localhost:5001
 npm run dev
 ```
 
-Open http://localhost:5173, create an account, upload a PDF, and ask a question.
+Open http://localhost:5180, create an account, upload a PDF, and ask a question.
 
 ## Environment variables
 
